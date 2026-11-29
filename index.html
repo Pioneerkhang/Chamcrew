@@ -43,7 +43,7 @@
       box-sizing: border-box;
     }
 
-html {
+    html {
       scroll-behavior: smooth;
       scrollbar-gutter: stable both-edges;
       background-color: var(--neo-bg);
@@ -62,9 +62,9 @@ html {
     }
 
     /* =========================================================================
-       THANH ĐIỀU HƯỚNG (LIGHT NEUMORPHISM CỐ ĐỊNH ĐỒNG NHẤT TOÀN TRANG)
+       THANH ĐIỀU HƯỚNG (LIGHT NEUMORPHISM CỐ ĐỊNH CĂN TÂM ĐỐI XỨNG)
        ========================================================================= */
-.site-header {
+    .site-header {
       position: fixed;
       top: 0;
       left: 0;
@@ -91,50 +91,27 @@ html {
       text-decoration: none;
       color: var(--ink-dark);
     }
-    
-.brand-logo-wrap {
-      position: relative;
-      width: 42px;
-      height: 42px;
+
+    .brand-logo-wrap {
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 6px rgba(245, 197, 24, 0.45));
-      transition: filter 0.35s ease, transform 0.35s ease;
     }
 
-    .brand-box:hover .brand-logo-wrap {
-      filter: drop-shadow(0 0 10px rgba(245, 197, 24, 0.75));
-      transform: scale(1.04);
-    }
-
-    .brand-logo-wrap svg {
-      width: 100%;
+    .brand-logo-wrap img {
       height: 100%;
+      width: auto;
+      object-fit: contain;
       display: block;
     }
 
-    .logo-star {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #FFE885;
-      box-shadow: 0 0 6px 1px rgba(245, 197, 24, 0.9);
-      pointer-events: none;
-      opacity: 0;
-      animation: starTwinkle 3.2s infinite ease-in-out;
-    }
-
-    .logo-star.s1 { top: -2px; left: 2px; animation-delay: 0s; }
-    .logo-star.s2 { top: 4px; right: -4px; width: 3px; height: 3px; animation-delay: 0.9s; }
-    .logo-star.s3 { bottom: 0px; left: -3px; width: 3px; height: 3px; animation-delay: 1.7s; }
-    .logo-star.s4 { bottom: -2px; right: 3px; animation-delay: 2.4s; }
-
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0; transform: scale(0.4); }
-      50% { opacity: 0.95; transform: scale(1.15); }
+    .brand-fallback-crest {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-ink);
     }
 
     .brand-text {
@@ -205,7 +182,7 @@ html {
       color: #1C1917;
     }
 
-.btn-zalo-cta {
+    .btn-zalo-cta {
       position: relative;
       overflow: hidden;
       white-space: nowrap;
@@ -356,7 +333,7 @@ html {
       letter-spacing: 0.3px;
       text-decoration: none;
       box-shadow: var(--neo-shadow-out);
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.16s ease, box-shadow 0.2s ease;
+      transition: background-color 0.35s ease, color 0.35s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
 
     .btn-outline-gold:hover {
@@ -408,7 +385,7 @@ html {
     }
 
     /* =========================================================================
-       HIỆU ỨNG PHẢN XẠ ÁNH SÁNG KIM LOẠI (1 GIÂY)
+       HIỆU ỨNG PHẢN XẠ ÁNH SÁNG KIM LOẠI (ĐỒNG BỘ VẬN TỐC LƯỚT)
        ========================================================================= */
     .metallic-sheen {
       position: relative;
@@ -455,7 +432,8 @@ html {
       display: none;
     }
 
-    .large-card .sheen-clip::after {
+    .large-card .sheen-clip::after,
+    .year-2027-empty-card.metallic-sheen::after {
       transition: left 2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -501,7 +479,6 @@ html {
       line-height: 1.15;
     }
 
-    /* Rãnh khắc chìm Light Neumorphism (Inset) - Đồng bộ 0.5s */
     .year-switcher {
       position: relative;
       display: inline-flex;
@@ -548,7 +525,6 @@ html {
       color: #1C1917;
     }
 
-    /* Chuyển cảnh êm ái giữa 2026 và 2027 (Tổng nhịp 0.5s) */
     #projects-root {
       opacity: 1;
       transition: opacity 0.28s ease;
@@ -654,7 +630,7 @@ html {
     }
 
     /* =========================================================================
-       TẦNG 1: WIDGET LỚN (GỐI MỜ ĐỒNG THỜI CROSS-DISSOLVE 0.48s ÊM MẮT)
+       TẦNG 1: WIDGET LỚN (CỐ ĐỊNH TỌA ĐỘ HÀNG CHỮ TRÊN MỌI MÀN HÌNH)
        ========================================================================= */
     .large-widget-wrapper {
       position: relative;
@@ -789,6 +765,7 @@ html {
     .large-info-col {
       display: flex;
       flex-direction: column;
+      justify-content: flex-start;
       gap: 12px;
     }
 
@@ -808,9 +785,10 @@ html {
       color: var(--ink-dark);
       line-height: 1.25;
       min-height: 2.5em;
+      display: flex;
+      align-items: center;
     }
 
-    /* 3 ô thông số khắc chìm (Inset) nền sáng chữ đen rõ nét */
     .three-stat-boxes {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -846,9 +824,10 @@ html {
       font-size: 0.98rem;
       color: var(--ink-body);
       line-height: 1.6;
+      min-height: 4.8em;
     }
 
-.btn-open-detail-large {
+    .btn-open-detail-large {
       position: absolute;
       bottom: -21px;
       right: 24px;
@@ -959,7 +938,7 @@ html {
     }
 
     /* =========================================================================
-       TẦNG 2: THẺ NHỎ LIGHT NEUMORPHISM (NHẤN NẢY NGUYÊN THẺ, KHÔNG VIỀN VÀNG HOVER)
+       TẦNG 2: THẺ NHỎ LIGHT NEUMORPHISM & NÚT RECAP CHUYỂN MÀU 0.35s
        ========================================================================= */
     .small-cards-grid {
       display: grid;
@@ -1026,7 +1005,6 @@ html {
       text-align: center;
     }
 
-    /* Hộp thông số khắc chìm nền sáng chữ đen */
     .small-card-specs {
       list-style: none;
       display: flex;
@@ -1046,7 +1024,7 @@ html {
       font-weight: 700;
     }
 
-.small-card-footer-btn {
+    .small-card-footer-btn {
       position: relative;
       overflow: hidden;
       width: 100%;
@@ -1069,33 +1047,19 @@ html {
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: inherit;
       background: linear-gradient(135deg, #F9DF7B 20%, #E5B53A 50%, #C28B1E 80%);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transition: opacity 0.35s ease;
       z-index: 1;
       pointer-events: none;
     }
 
-    .recap-btn-base {
+    .recap-btn-label {
       position: relative;
       z-index: 2;
-      display: block;
       color: #F4EFDF;
-    }
-
-    .recap-btn-wipe {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: inherit;
-      color: #141311;
-      clip-path: inset(0 100% 0 0);
-      transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      transition: color 0.35s ease;
     }
 
     .small-card-footer-btn:hover {
@@ -1103,36 +1067,48 @@ html {
     }
 
     .small-card-footer-btn:hover::before {
-      transform: scaleX(1);
+      opacity: 1;
     }
 
-    .small-card-footer-btn:hover .recap-btn-wipe {
-      clip-path: inset(0 0 0 0);
+    .small-card-footer-btn:hover .recap-btn-label {
+      color: #141311;
     }
 
+    /* KHUNG NĂM 2027 CHUẨN LIGHT NEUMORPHISM (KHÔNG VIỀN VÀNG, TĂNG CỠ CHỮ) */
     .year-2027-empty-card {
       background-color: var(--neo-surface);
-      border: 1.5px dashed #B8860B;
+      border: 1px solid var(--neo-border);
+      border-top-color: rgba(255, 255, 255, 0.92);
+      border-left-color: rgba(255, 255, 255, 0.92);
       border-radius: 22px;
-      padding: 56px 24px;
+      padding: 52px 28px;
       text-align: center;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       box-shadow: var(--neo-shadow-out-lg);
     }
 
     .year-2027-empty-card h3 {
       font-family: var(--font-serif);
-      font-size: 1.65rem;
+      font-size: 1.9rem;
+      font-weight: 700;
       color: var(--gold-ink);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      line-height: 1.25;
     }
 
     .year-2027-empty-card p {
-      color: var(--ink-body);
-      max-width: 520px;
-      margin: 0 auto 24px;
-      font-size: 0.98rem;
+      color: var(--ink-dark);
+      font-weight: 700;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-size: 1.13rem;
+      line-height: 1.6;
+    }
+
+    .btn-zalo-2027 {
+      padding: 13px 32px;
+      font-size: 1.22rem;
     }
 
     /* =========================================================================
@@ -1195,7 +1171,7 @@ html {
     }
 
     /* =========================================================================
-       POP-UP: BẢNG NGANG LƯỢN SÓNG GIẤY KEM ẤM (PHÓNG NHẸ TỪ TÂM 0.5s)
+       POP-UP: BẢNG NGANG LƯỢN SÓNG GIẤY KEM ẤM
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1209,7 +1185,7 @@ html {
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
     .modal-backdrop.is-open {
@@ -1223,13 +1199,13 @@ html {
       width: 100%;
       max-width: 920px;
       margin: 0 auto;
-      transform: scale(0.93) translateY(16px);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
     .modal-backdrop.is-open .wavy-modal-shell {
-      transform: scale(1) translateY(0);
+      transform: translateY(0);
     }
 
     .wave-svg-top,
@@ -1245,7 +1221,7 @@ html {
       padding: 18px 32px 26px;
       max-height: 76vh;
       overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
     }
 
     .wavy-modal-header {
@@ -1270,7 +1246,7 @@ html {
       margin-top: 6px;
     }
 
-    /* THƯ VIỆN ẢNH XOAY TRÒN 3D */
+    /* THƯ VIỆN ẢNH XOAY TRÒN */
     .popup-carousel {
       position: relative;
       width: 100%;
@@ -1294,7 +1270,7 @@ html {
       border: 2px solid #D4AF37;
       background: #141418;
       box-shadow: 0 10px 26px rgba(28, 25, 23, 0.28);
-      transition: transform 0.4s ease, opacity 0.4s ease;
+      transition: transform 0.38s ease, opacity 0.38s ease;
       cursor: pointer;
     }
 
@@ -1418,53 +1394,81 @@ html {
       font-size: 0.82rem;
     }
 
+    /* 2 NÚT ĐÁY POP-UP ĐỒNG BỘ VIÊN THUỐC & HIỆU ỨNG CHUYỂN MÀU 0.35s */
     .wavy-modal-actions {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
+      grid-template-columns: 1fr 1.45fr;
       gap: 14px;
       max-width: 560px;
       margin: 0 auto;
     }
 
     .btn-popup-close {
-      padding: 13px 20px;
-      border-radius: 12px 4px 12px 12px;
-      border: 1.5px solid #C7B9A5;
-      background: #FFFFFF;
-      color: #3F3A34;
+      position: relative;
+      overflow: hidden;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid #B8860B;
+      background-color: var(--ivory);
+      color: var(--ink-dark);
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: 0.96rem;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      transition: all 0.2s ease;
+      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.85), 4px 4px 10px rgba(168, 160, 146, 0.42);
+      transition: background-color 0.35s ease, color 0.35s ease, transform 0.16s ease, box-shadow 0.25s ease;
     }
 
     .btn-popup-close:hover {
-      background: #F0E8DC;
+      background-color: var(--gold-bright);
+      color: #1C1917;
+      transform: translateY(-2px);
     }
 
     .btn-popup-recap {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 22px;
-      border-radius: 4px 12px 12px 12px;
-      border: 1.5px solid #8C6218;
-      background: linear-gradient(135deg, #F5C518 0%, #D4AF37 52%, #AA7C11 100%);
-      color: #0B0B0D;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1.5px solid #B8860B;
+      background: linear-gradient(135deg, #FFE066 0%, #F5C518 55%, #D4AF37 100%);
+      color: #1C1917;
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: 0.96rem;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(184, 134, 11, 0.35);
-      transition: all 0.2s ease;
+      box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.85), 4px 4px 10px rgba(168, 160, 146, 0.42);
+      transition: border-color 0.35s ease, transform 0.16s ease, box-shadow 0.35s ease;
+    }
+
+    .btn-popup-recap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #101A2C 0%, #11284D 55%, #264B6F 100%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 1;
+      pointer-events: none;
     }
 
     .btn-popup-recap:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
+      border-color: #F5C518;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(16, 26, 44, 0.38);
+    }
+
+    .btn-popup-recap:hover::before {
+      opacity: 1;
+    }
+
+    .btn-popup-recap:hover .zalo-btn-label {
+      color: #F5C518;
     }
 
     .modal-dismiss-hint {
@@ -1476,7 +1480,7 @@ html {
     }
 
     /* =========================================================================
-       HIỆU ỨNG NHẤN PHÍM CƠ GỌN SẠCH CHO CÁC NÚT ĐỘC LẬP (KHÔNG VIỀN SÁNG)
+       HIỆU ỨNG NHẤN PHÍM CƠ GỌN SẠCH CHO CÁC NÚT ĐỘC LẬP
        ========================================================================= */
     .btn-zalo-cta,
     .btn-outline-gold,
@@ -1514,8 +1518,8 @@ html {
       transform: scale(0.93);
     }
 
-/* =========================================================================
-       RESPONSIVE TỰ CO GIÃN (TABLET & MOBILE - THUẦN CPU 100%)
+    /* =========================================================================
+       RESPONSIVE & TỐI ƯU GPU CHO ĐIỆN THOẠI / TABLET (<= 960px)
        ========================================================================= */
     @media (max-width: 960px) {
       .metrics-grid {
@@ -1525,8 +1529,42 @@ html {
         grid-template-columns: 1fr;
         padding: 32px 20px 42px;
       }
-      .large-event-title {
-        min-height: 0;
+      /* Giữ 4 ô chỉ số có metallic-sheen, tắt lớp phủ ánh sáng trên thẻ lớn/nhỏ để nhẹ GPU */
+      .large-card .sheen-clip,
+      .small-card .sheen-clip {
+        display: none;
+      }
+      /* Tối ưu Pop-up trên Mobile/Tablet: mở nhanh, giảm bóng đổ và tắt xoay 3D */
+      .modal-backdrop {
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+      }
+      .wavy-modal-shell {
+        transform: translateY(10px);
+        transition: transform 0.28s ease;
+        will-change: auto;
+      }
+      .wavy-modal-body {
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      }
+      .popup-carousel {
+        perspective: none;
+        height: 195px;
+      }
+      .popup-carousel-slide {
+        width: 76%;
+        box-shadow: 0 4px 12px rgba(28, 25, 23, 0.2);
+        transition: transform 0.26s ease, opacity 0.26s ease;
+      }
+      .popup-carousel-slide.is-center {
+        transform: translateX(0) scale(1);
+      }
+      .popup-carousel-slide.is-prev {
+        transform: translateX(-56%) scale(0.84);
+        opacity: 0.55;
+      }
+      .popup-carousel-slide.is-next {
+        transform: translateX(56%) scale(0.84);
+        opacity: 0.55;
       }
     }
 
@@ -1537,7 +1575,7 @@ html {
       }
     }
 
-@media (max-width: 680px) {
+    @media (max-width: 680px) {
       .site-header {
         grid-template-columns: 1fr auto;
       }
@@ -1559,6 +1597,9 @@ html {
       }
       .metric-num {
         font-size: 1.75rem;
+      }
+      .large-short-desc {
+        min-height: 6.4em;
       }
       .small-cards-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1607,48 +1648,33 @@ html {
         padding: 11px 22px;
         font-size: 0.96rem;
       }
+      .year-2027-empty-card {
+        padding: 40px 20px;
+      }
+      .year-2027-empty-card h3 {
+        font-size: 1.65rem;
+      }
+      .year-2027-empty-card p {
+        font-size: 1.05rem;
+      }
+      .btn-zalo-2027 {
+        padding: 12px 24px;
+        font-size: 1.08rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- LỚP NỀN CỐ ĐỊNH 2 MẶT -->
-  <div id="backdrop-stage" aria-hidden="true">
-    <div id="static-backdrop"></div>
-    <div class="ambient-glass-orbs">
-      <span class="orb orb-1"></span>
-      <span class="orb orb-2"></span>
-      <span class="orb orb-3"></span>
-    </div>
-    <div class="backdrop-vignette"></div>
-  </div>
-
   <!-- THANH ĐIỀU HƯỚNG -->
   <header class="site-header">
     <a href="#" class="brand-box">
-<div class="brand-logo-wrap" id="header-logo-wrap">
-        <span class="logo-star s1" aria-hidden="true"></span>
-        <span class="logo-star s2" aria-hidden="true"></span>
-        <span class="logo-star s3" aria-hidden="true"></span>
-        <span class="logo-star s4" aria-hidden="true"></span>
-        <svg viewBox="0 0 100 100" aria-label="Logo Chạm Crew">
-          <defs>
-            <linearGradient id="ccGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFE680" />
-              <stop offset="50%" stop-color="#F5C518" />
-              <stop offset="100%" stop-color="#C28B1E" />
-            </linearGradient>
-          </defs>
-          <!-- Nền đĩa tròn đen -->
-          <circle cx="50" cy="50" r="46" fill="#121110" />
-          <!-- Viền cung vàng kim bao ngoài -->
-          <circle cx="50" cy="50" r="44" fill="none" stroke="url(#ccGoldGrad)" stroke-width="4" stroke-dasharray="62 12 62 12 62 12 56 12" />
-          <!-- Khối chữ C / J / F hình học đặc trưng bên trong -->
-          <path d="M46 14 H36 C25 14 18 21 18 32 V68 C18 79 25 86 36 86 H46 V74 H36 C31 74 29 72 29 67 V33 C29 28 31 26 36 26 H46 Z" fill="url(#ccGoldGrad)" />
-          <path d="M54 14 H64 C75 14 82 21 82 32 V40 H70 V33 C70 28 68 26 63 26 H58 V70 C58 80 51 86 41 86 H34 V74 H40 C44 74 46 72 46 68 V22 C46 17 49 14 54 14 Z" fill="url(#ccGoldGrad)" />
-          <rect x="62" y="45" width="22" height="10" rx="2" fill="url(#ccGoldGrad)" />
-          <path d="M82 60 V68 C82 79 75 86 64 86 H56 V74 H63 C68 74 70 72 70 67 V60 Z" fill="url(#ccGoldGrad)" />
-        </svg>
+      <div class="brand-logo-wrap" id="header-logo-wrap">
+        <img src="logochamcrew.png.png" alt="Logo Chạm Crew" onerror="this.remove(); document.getElementById('header-logo-wrap').innerHTML='<span class=\'brand-fallback-crest\'>CC</span>';" />
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">CHẠM CREW</span>
+        <span class="brand-sub">Event &amp; Ops Solutions</span>
       </div>
     </a>
 
@@ -1766,8 +1792,6 @@ html {
       document.getElementById("hero-tagline").textContent = `“${DATA.config.tagline}”`;
       const headerZaloBtn = document.getElementById("header-zalo-btn");
       if (headerZaloBtn) headerZaloBtn.href = DATA.config.zaloUrl;
-      const staticBackdrop = document.getElementById("static-backdrop");
-      if (staticBackdrop) staticBackdrop.style.backgroundImage = `url('${DATA.config.bannerImage}')`;
 
       document.getElementById("footer-contacts").innerHTML = `
         <span><strong>Đại diện điều phối:</strong> ${DATA.config.coordinator}</span>
@@ -1816,12 +1840,9 @@ html {
         if (groups.length === 0) {
           projectsRoot.innerHTML = `
             <div class="year-2027-empty-card metallic-sheen">
-              <div style="margin-bottom: 14px;">
-                <span class="skew-tag tag-gold">✦ HÀNH TRÌNH ${year}</span>
-              </div>
               <h3>Chương Mới ${year} Đang Được Khởi Tạo</h3>
               <p>Chạm Crew sẵn sàng đồng hành cùng doanh nghiệp, trường học và cộng đồng eSports trong mùa sự kiện ${year}. Liên hệ ngay để nhận tư vấn kịch bản &amp; nhân sự.</p>
-              <a href="${DATA.config.zaloUrl}" target="_blank" rel="noopener noreferrer" class="btn-zalo-cta metallic-sheen">
+              <a href="${DATA.config.zaloUrl}" target="_blank" rel="noopener noreferrer" class="btn-zalo-cta btn-zalo-2027 metallic-sheen">
                 <span class="zalo-btn-label">Đặt Lịch Hợp Tác ${year} ↗</span>
               </a>
             </div>
@@ -1919,8 +1940,7 @@ html {
                   </ul>
                 </div>
                 <button type="button" class="small-card-footer-btn" data-open-project="${sc.id}">
-                  <span class="recap-btn-base">Nhấn để xem bài viết Recap</span>
-                  <span class="recap-btn-wipe" aria-hidden="true">Nhấn để xem bài viết Recap</span>
+                  <span class="recap-btn-label">Nhấn để xem bài viết Recap</span>
                 </button>
               </article>
             `;
@@ -2029,7 +2049,7 @@ html {
         return null;
       }
 
-      // 4. QUẢN LÝ 2 DẠNG POP-UP (BẢNG LƯỢN SÓNG GIẤY KEM + THƯ VIỆN ẢNH XOAY TRÒN 3D)
+      // 4. QUẢN LÝ 2 DẠNG POP-UP (BẢNG LƯỢN SÓNG GIẤY KEM + THƯ VIỆN ẢNH XOAY TRÒN)
       const wavyModal = document.getElementById("wavy-project-modal");
       const wavyContent = document.getElementById("wavy-modal-content");
       const compactModal = document.getElementById("compact-info-modal");
@@ -2084,8 +2104,8 @@ html {
 
           <div class="wavy-modal-actions">
             <button type="button" class="btn-popup-close" id="btn-close-wavy">Đóng</button>
-            <a href="${recapLink}" target="_blank" rel="noopener noreferrer" class="btn-popup-recap">
-              Xem Bài Recap Fanpage ↗
+            <a href="${recapLink}" target="_blank" rel="noopener noreferrer" class="btn-popup-recap metallic-sheen">
+              <span class="zalo-btn-label">Xem Bài Recap Fanpage ↗</span>
             </a>
           </div>
         `;
